@@ -14,15 +14,15 @@ description: 面向真实网站的 Selenium 自动化脚本生成、试跑与自
 
 | 东西 | 路径 |
 |---|---|
-| 技能目录 | `C:\Users\JieZhao\.workbuddy\skills\selenium-auto` |
-| 公共辅助库 | `C:\Users\JieZhao\.workbuddy\skills\selenium-auto\helper\selenium_helper.py` |
-| 页面探查脚本 | `C:\Users\JieZhao\.workbuddy\skills\selenium-auto\scripts\inspect_page.py` |
-| 手动登录脚本 | `C:\Users\JieZhao\.workbuddy\skills\selenium-auto\scripts\login_session.py` |
+| 技能目录 | `C:\Users\<你的用户名>\.workbuddy\skills\selenium-auto` |
+| 公共辅助库 | `C:\Users\<你的用户名>\.workbuddy\skills\selenium-auto\helper\selenium_helper.py` |
+| 页面探查脚本 | `C:\Users\<你的用户名>\.workbuddy\skills\selenium-auto\scripts\inspect_page.py` |
+| 手动登录脚本 | `C:\Users\<你的用户名>\.workbuddy\skills\selenium-auto\scripts\login_session.py` |
 | 生成的脚本存放 | 当前工作区 `scripts/<名字>.py` |
 | 截图 / 失败现场 | 当前工作区 `artifacts/` |
-| 登录态 profile | `C:\Users\JieZhao\.workbuddy\selenium-auto\chrome-profile` |
+| 登录态 profile | `C:\Users\<你的用户名>\.workbuddy\selenium-auto\chrome-profile` |
 
-环境：Windows、本机 Chrome、Selenium 4.x（驱动由 Selenium 自带管理器处理，无需手装 chromedriver）。**解释器以「能 `import selenium` 的那个为准」**——本机 PATH 里的 `python` 曾被切到 WorkBuddy 托管 3.13（无 selenium），`run_cases.py` 会自动切到 `D:\Astudy\soft\Python\python.exe`（3.12 + selenium 4.54.0），也可用 `REGRESSION_PYTHON` 指定。浏览器默认**有界面**运行，无人值守设 `SELENIUM_AUTO_HEADLESS=1` 全程无头。
+环境：Windows、本机 Chrome、Selenium 4.x（驱动由 Selenium 自带管理器处理，无需手装 chromedriver）。**解释器以「能 `import selenium` 的那个为准」**——本机 PATH 里的 `python` 曾被切到 WorkBuddy 托管 3.13（无 selenium），`run_cases.py` 会自动切换到装有 selenium 的解释器（如 Python 3.12 + selenium 4.54.0），也可用 `REGRESSION_PYTHON` 指定。浏览器默认**有界面**运行，无人值守设 `SELENIUM_AUTO_HEADLESS=1` 全程无头。
 
 ## 工作流程（每次照做）
 
@@ -32,7 +32,7 @@ description: 面向真实网站的 Selenium 自动化脚本生成、试跑与自
 ### 第 1 步：探查真实页面，一次抓全存成档案（禁止凭经验盲写定位器）
 在工作区执行：
 ```bash
-python "C:\Users\JieZhao\.workbuddy\skills\selenium-auto\scripts\inspect_page.py" "<网址>" --max-elements 400 --wait 3 --json "artifacts/<页面名>.json"
+python "C:\Users\<你的用户名>\.workbuddy\skills\selenium-auto\scripts\inspect_page.py" "<网址>" --max-elements 400 --wait 3 --json "artifacts/<页面名>.json"
 ```
 - 输出 JSON：`title`、`url`、`screenshot` 路径、`frames[]`（主页面和 iframe 内**所有**可交互元素，含隐藏的；每个元素带 `visible`、`hint`（建议定位器，按 id→name→data-testid→class→aria/label→text 排好，可直接用）、`id/name/label/aria_label/placeholder/text/class/data_testid/options/href/rect`）。
 - 默认连隐藏元素一起抓（下拉项、弹出层、tab 里的控件第一次就进档案）；只想要看得见的加 `--visible-only`。
@@ -44,7 +44,7 @@ python "C:\Users\JieZhao\.workbuddy\skills\selenium-auto\scripts\inspect_page.py
 1. 这份 `artifacts/<页面名>.json` 就是该页面的**元素档案**。第 2 步写脚本、第 4 步修脚本，**一律读这份档案**，禁止重新进页面探查。
 2. 只有档案里**确实找不到**目标元素时，才允许补探查一次。补探查用 `--merge` 把新元素并进同一份档案，不要覆盖：
    ```bash
-   python "C:\Users\JieZhao\.workbuddy\skills\selenium-auto\scripts\inspect_page.py" "<网址>" --json "artifacts/<页面名>.json" --merge
+   python "C:\Users\<你的用户名>\.workbuddy\skills\selenium-auto\scripts\inspect_page.py" "<网址>" --json "artifacts/<页面名>.json" --merge
    ```
    （典型场景：先手工把下拉展开 / 弹窗叫出来，再带 `--merge` 探一次，把弹出态元素并进档案。）
 3. 每个页面一份档案；同一页面后续所有任务都复用它，不再重复探查。
@@ -59,7 +59,8 @@ python "C:\Users\JieZhao\.workbuddy\skills\selenium-auto\scripts\inspect_page.py
 """
 import sys
 
-sys.path.insert(0, r"C:\Users\JieZhao\.workbuddy\skills\selenium-auto\helper")
+import os
+sys.path.insert(0, os.path.join(os.path.expanduser("~"), ".workbuddy", "skills", "selenium-auto", "helper"))
 from selenium_helper import Page, run_script
 
 
@@ -101,7 +102,7 @@ python scripts/<名字>.py
 - **凭据/测试数据无效**：登录表单已正确填入并提交，但页面或接口明确返回「用户不存在」「账号不存在」等（`#err`/接口响应）→ 这是**凭据或测试数据问题，不是定位失效**：不要改定位器、不要反复重试（同一账号连续错误 3 次会被锁定 1 分钟）。无人值守任务里只提交 1 次并 `dump_failure` 留证，记为**「阻塞（需人工）」**，跳过依赖登录态的用例，继续跑其余用例。
 - 需要登录但 profile 里还没登录态：让用户先跑一次
   ```bash
-  python "C:\Users\JieZhao\.workbuddy\skills\selenium-auto\scripts\login_session.py" "<登录页网址>"
+  python "C:\Users\<你的用户名>\.workbuddy\skills\selenium-auto\scripts\login_session.py" "<登录页网址>"
   ```
   用户在弹窗里完成登录后**直接关闭浏览器窗口**，登录态就保存进 profile；之后脚本直接复用，不用再登。
 - **禁止绕过或破解验证码/人机验证**，禁止暴力尝试自动化脚本。

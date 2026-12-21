@@ -98,7 +98,7 @@
 
 ```bash
 # ① 探查页面，存成元素档案（只看这一次）
-python "C:\Users\JieZhao\.workbuddy\skills\selenium-auto\scripts\inspect_page.py" "https://example.com" --max-elements 400 --wait 3 --json "artifacts/example.json"
+python "C:\Users\<你的用户名>\.workbuddy\skills\selenium-auto\scripts\inspect_page.py" "https://example.com" --max-elements 400 --wait 3 --json "artifacts/example.json"
 
 # ② 写脚本到 scripts/<名字>.py（照档案里的 hint 写定位器）
 
@@ -109,7 +109,7 @@ python scripts/example.py
 **先要登录态？** 手动登一次，之后脚本自动复用：
 
 ```bash
-python "C:\Users\JieZhao\.workbuddy\skills\selenium-auto\scripts\login_session.py" "https://example.com/login"
+python "C:\Users\<你的用户名>\.workbuddy\skills\selenium-auto\scripts\login_session.py" "https://example.com/login"
 ```
 
 在弹出来的浏览器里登好，**直接关掉窗口**，登录态就存好了。
@@ -144,13 +144,19 @@ python "C:\Users\JieZhao\.workbuddy\skills\selenium-auto\scripts\login_session.p
 
 | 东西 | 路径 |
 |---|---|
-| 技能目录 | `C:\Users\JieZhao\.workbuddy\skills\selenium-auto` |
+| 技能目录 | `C:\Users\<你的用户名>\.workbuddy\skills\selenium-auto` |
 | 主文档（给 AI 看的操作手册） | `SKILL.md` |
 | 公共辅助库 | `helper\selenium_helper.py` |
 | 页面探查脚本 | `scripts\inspect_page.py` |
 | 手动登录脚本 | `scripts\login_session.py` |
 | 变更记录（进化史） | `CHANGELOG.md` |
 | 站点档案与实测存档 | `references\experience-archive.md` |
-| 登录态 profile | `C:\Users\JieZhao\.workbuddy\selenium-auto\chrome-profile` |
+| 登录态 profile | `C:\Users\<你的用户名>\.workbuddy\selenium-auto\chrome-profile` |
 
-**环境变量**：`SELENIUM_AUTO_HEADLESS=1` 无人值守无头跑；`SELENIUM_AUTO_ARTIFACTS` 改截图目录；`SELENIUM_AUTO_PROFILE` 改登录态目录。解释器以"能 `import selenium` 的那个"为准（本机是 `D:\Astudy\soft\Python\python.exe`，3.12 + selenium 4.54.0）。
+**环境变量**：`SELENIUM_AUTO_HEADLESS=1` 无人值守无头跑；`SELENIUM_AUTO_ARTIFACTS` 改截图目录；`SELENIUM_AUTO_PROFILE` 改登录态目录。解释器以"能 `import selenium` 的那个"为准（示例环境为 Python 3.12 + selenium 4.54.0，具体路径按本机实际情况填）。
+
+> 上面所有 `C:\Users\<你的用户名>` 是占位符，使用时换成自己电脑的 Windows 用户名即可。
+
+---
+
+**脱敏说明**：本文档面向公开分享，已去除本机用户名、个人路径、账号等可识别信息。示例站点 `example.com`、账号 `xxx` 均为占位符，非真实数据。

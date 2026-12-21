@@ -1,7 +1,7 @@
 """让用户在带固定 profile 的 Chrome 里手动登录/完成验证，然后关闭窗口保存登录态。
 
 用法（在项目工作区里运行）：
-    python "C:\\Users\\JieZhao\\.workbuddy\\skills\\selenium-auto\\scripts\\login_session.py" <url> [--wait 240]
+    python "C:\\Users\\<你的用户名>\\.workbuddy\\skills\\selenium-auto\\scripts\\login_session.py" <url> [--wait 240]
 
 说明：浏览器是“有界面”弹出的。你在窗口里完成登录（扫码/短信/密码都行），
      然后直接关闭浏览器窗口；脚本检测到窗口关闭就退出，登录态已写进 profile。

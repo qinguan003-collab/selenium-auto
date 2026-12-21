@@ -1,0 +1,7 @@
+# 历史版本备份（Git 本身即版本管理，无需冗余快照）
+archive/
+SKILL.md.bak_*
+
+# Python 编译缓存
+__pycache__/
+*.pyc
